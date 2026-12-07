@@ -5,6 +5,7 @@ import {
   applyImageCheck,
   ImageCheck,
   imageCheckUrl,
+  isBotChallenge,
   judgeImageResponse,
 } from "../../src/modules/metadata/ImageCheck.js"
 import { AppConfig } from "../../src/runtime/Config.js"
@@ -47,6 +48,31 @@ describe("judgeImageResponse", () => {
     for (const status of [408, 425, 429, 500, 502, 503, 310]) {
       expect(judge(status, "text/html")).toEqual({ _tag: "unknown" })
     }
+  })
+
+  test("a bot challenge is broken, whatever its status", () => {
+    for (const status of [200, 403, 429, 503]) {
+      expect(
+        judgeImageResponse({
+          status,
+          finalUrl: "https://a.vercel.app/logo.png",
+          contentType: "text/html",
+          challenged: true,
+        }),
+      ).toEqual({ _tag: "broken" })
+    }
+  })
+})
+
+describe("isBotChallenge", () => {
+  test("reads the Vercel and Cloudflare challenge headers", () => {
+    expect(isBotChallenge(new Headers({ "x-vercel-mitigated": "challenge" }))).toBe(true)
+    expect(isBotChallenge(new Headers({ "cf-mitigated": "challenge" }))).toBe(true)
+  })
+
+  test("a plain rate limit is not a challenge", () => {
+    expect(isBotChallenge(new Headers({ "x-ratelimit-remaining": "0" }))).toBe(false)
+    expect(isBotChallenge(new Headers({ "x-vercel-mitigated": "deny-rate-limit" }))).toBe(false)
   })
 })
 
@@ -97,6 +123,11 @@ describe("ImageCheck", () => {
             return new Response("Gone", { status: 410 })
           case "/busy.png":
             return new Response("Too Many Requests", { status: 429 })
+          case "/challenge.png":
+            return new Response("<!doctype html>", {
+              status: 429,
+              headers: { "content-type": "text/html", "x-vercel-mitigated": "challenge" },
+            })
           case "/page.png":
             return new Response("<!doctype html>", { headers: { "content-type": "text/html" } })
           default:
@@ -144,7 +175,7 @@ describe("ImageCheck", () => {
             authorAvatarUrl: local("/gone.png"),
             faviconUrl: local("/busy.png"),
             faviconLightUrl: local("/page.png"),
-            faviconDarkUrl: local("/gone.png"),
+            faviconDarkUrl: local("/challenge.png"),
           }),
         ),
       )
@@ -156,8 +187,14 @@ describe("ImageCheck", () => {
         faviconLightUrl: undefined,
         faviconDarkUrl: undefined,
       })
-      // /gone.png is named twice and requested once.
-      expect(requests.filter((path) => path === "/gone.png")).toHaveLength(1)
+      // An address named twice is requested once.
+      const twice = await run(
+        ImageCheck.use((check) =>
+          check.checkImages({ imageUrl: local("/gone.png"), faviconUrl: local("/gone.png") }),
+        ),
+      )
+      expect(twice).toMatchObject({ imageUrl: undefined, faviconUrl: undefined })
+      expect(requests.filter((path) => path === "/gone.png")).toHaveLength(2)
     } finally {
       globalThis.fetch = originalFetch
     }

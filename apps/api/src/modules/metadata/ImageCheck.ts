@@ -17,8 +17,9 @@ import { AppConfig } from "../../runtime/Config.js"
 //               reachable there, so a client loads it without a redirect.
 //   * broken  — the address answers that the image does not exist or may not
 //               be read (404, 410, 403, and the other 4xx), or answers with a
-//               web page instead of an image. The address is dropped, and a
-//               client draws its fallback instead of a broken image.
+//               web page instead of an image, a bot challenge among them. The
+//               address is dropped, and a client draws its fallback instead of
+//               a broken image.
 //   * unknown — the address is rate limited (429), the server had a problem
 //               (5xx), or the request did not complete. Nothing is known about
 //               the image, so the stored address is kept as it is. Dropping it
@@ -54,13 +55,25 @@ export const imageCheckUrl = (stored: string): string | undefined => {
   return url.protocol === "https:" ? url.toString() : undefined
 }
 
+// A host in bot-protection mode answers every client that has not passed its
+// challenge with a challenge page, whatever the status code: Vercel with 429,
+// Cloudflare with 403. An <img> cannot run the challenge, so the image does not
+// load for a visitor or a crawler. That 429 is a web page where an image should
+// be, not a busy server.
+export const isBotChallenge = (headers: { readonly get: (name: string) => string | null }) =>
+  headers.get("x-vercel-mitigated")?.toLowerCase() === "challenge" ||
+  headers.get("cf-mitigated")?.toLowerCase() === "challenge"
+
 /** What an image response says about the image. Pure, so the rules are tested alone. */
 export const judgeImageResponse = (response: {
   readonly status: number
   readonly finalUrl: string
   readonly contentType: string | null
+  readonly challenged?: boolean
 }): ImageCheckResult => {
   const { status } = response
+
+  if (response.challenged) return broken
 
   if (status >= 200 && status < 300) {
     // A web page where an image should be: a single-page app that answers
@@ -146,6 +159,7 @@ export class ImageCheck extends Context.Service<ImageCheck>()(
               status: response.status,
               finalUrl: response.url || requestUrl,
               contentType: response.headers.get("content-type"),
+              challenged: isBotChallenge(response.headers),
             })
           } catch {
             // A timeout, a DNS failure, or a TLS failure on the https form.

@@ -532,8 +532,12 @@ An image URL discovered during enrichment and loaded directly by clients.
 _Avoid_: Proxied image, cached asset
 
 **Image Check**:
-One request to an **External Image URL** before it is stored, which decides what is kept: the address the image resolved to when it answers with an image, nothing when it answers that the image is gone or is not an image, and the address unchanged when the answer says nothing about the image (a rate limit, a server error, or no answer).
+One request to an **External Image URL** before it is stored, which decides what is kept: the address the image resolved to when it answers with an image, nothing when it answers that the image is gone or is not an image (a bot challenge page included), and the address unchanged when the answer says nothing about the image (a rate limit, a server error, or no answer).
 _Avoid_: Image validation, image proxy, image cache
+
+**Image Recheck**:
+The **Image Check** run again, once a day, on the **External Image URLs** already stored for the Links that Public Profiles show, so an image that broke or started to redirect after it was saved is resolved or removed.
+_Avoid_: Image refresh, image sweep
 
 **Last Saved At**:
 The timestamp of the most recent capture or Duplicate Save for a Saved Item.
@@ -718,6 +722,7 @@ _Avoid_: Deep link, route argument, UI test step
 - Saved Item list rows use **Stable Row Height**, showing **Preview Summary** when available without changing row rhythm.
 - **Saved Metadata** may include an **External Image URL** loaded directly by iOS and web clients.
 - Every **External Image URL** in **Link Metadata** — the image, the **Link Author** avatar, and the favicon variants — passes an **Image Check** during **Enrichment**, so a client is not given an address already known to be broken or to redirect. The check keeps no copy of the image.
+- The API runs an **Image Recheck** once a day on the Links that Public Profiles show. It writes only the image columns of **Link Metadata**, and a column only while it still holds the address that was checked.
 - **Extracted Page Content** is not persisted; it is derived per **Enrichment Job** from the **Readable Content** when there is any, and from the fetched page directly when there is not.
 - **Readable Content** is produced by a best-effort **Enrichment Job** stage that skips rather than fails, so a **Link** that yields no prose stays exactly as usable as one saved before the Reader View existed.
 - A **Link** whose **Type** is not an article normally yields no **Readable Content**, because the extraction check rejects it rather than a rule about **Type** excluding it.
