@@ -1,5 +1,10 @@
 // Runs the Image Check on Links that were enriched before it existed.
 //
+// The API runs the same check every day on the Links that Public Profiles show
+// (the Image Recheck, src/modules/metadata/ImageRecheck.ts), so this script is
+// for a one-off pass: a dry run to see what would change, one Public Profile,
+// or every Link, private ones included.
+//
 // Enrichment now checks every External Image URL in Link Metadata before it is
 // stored (see src/modules/metadata/ImageCheck.ts): an address that resolves to
 // an image is stored as the address it resolved to, an address whose image is
@@ -34,16 +39,16 @@
 // shows on the page within five minutes of the write.
 
 import { drizzle } from "drizzle-orm/node-postgres"
-import { and, eq, isNotNull, or, sql } from "drizzle-orm"
+import { sql } from "drizzle-orm"
 import { ManagedRuntime } from "effect"
 import { Pool } from "pg"
 
-import type { LinkId, UserId } from "../src/domain/SavedItem.js"
+import type { UserId } from "../src/domain/SavedItem.js"
 import {
-  ImageCheck,
-  LINK_IMAGE_FIELDS,
-  type LinkImages,
-} from "../src/modules/metadata/ImageCheck.js"
+  hasAnyImage,
+  ImageRecheck,
+  linkImageColumns,
+} from "../src/modules/metadata/ImageRecheck.js"
 import { linkMetadataTable, profilesTable, savedItemsTable } from "../src/modules/persistence/schema.js"
 import { publicSavedItemFilter } from "../src/modules/profiles/PublicSavedItems.js"
 
@@ -58,15 +63,7 @@ if (!databaseUrl) throw new Error("DATABASE_URL is not set. Run this from apps/a
 
 const pool = new Pool({ connectionString: databaseUrl })
 const db = drizzle({ client: pool })
-const runtime = ManagedRuntime.make(ImageCheck.defaultLayer)
-
-const toImages = (row: Record<(typeof LINK_IMAGE_FIELDS)[number], string | null>): LinkImages => ({
-  imageUrl: row.imageUrl ?? undefined,
-  authorAvatarUrl: row.authorAvatarUrl ?? undefined,
-  faviconUrl: row.faviconUrl ?? undefined,
-  faviconLightUrl: row.faviconLightUrl ?? undefined,
-  faviconDarkUrl: row.faviconDarkUrl ?? undefined,
-})
+const runtime = ManagedRuntime.make(ImageRecheck.defaultLayer)
 
 // The Links whose Saved Items one Public Profile shows, by the same filter the
 // public routes use; or every Link with at least one image address.
@@ -94,24 +91,9 @@ const main = async () => {
 
   const rows = (
     await db
-      .select({
-        linkId: linkMetadataTable.linkId,
-        imageUrl: linkMetadataTable.imageUrl,
-        authorAvatarUrl: linkMetadataTable.authorAvatarUrl,
-        faviconUrl: linkMetadataTable.faviconUrl,
-        faviconLightUrl: linkMetadataTable.faviconLightUrl,
-        faviconDarkUrl: linkMetadataTable.faviconDarkUrl,
-      })
+      .select(linkImageColumns)
       .from(linkMetadataTable)
-      .where(
-        or(
-          isNotNull(linkMetadataTable.imageUrl),
-          isNotNull(linkMetadataTable.authorAvatarUrl),
-          isNotNull(linkMetadataTable.faviconUrl),
-          isNotNull(linkMetadataTable.faviconLightUrl),
-          isNotNull(linkMetadataTable.faviconDarkUrl),
-        ),
-      )
+      .where(hasAnyImage)
       .orderBy(linkMetadataTable.linkId)
   ).filter((row) => scope === undefined || scope.has(row.linkId))
 
@@ -122,12 +104,9 @@ const main = async () => {
   let removed = 0
 
   for (const row of rows) {
-    const before = toImages(row)
-    const after = await runtime.runPromise(
-      ImageCheck.use((check) => check.checkImages(before)),
+    const { before, after, changed: changes } = await runtime.runPromise(
+      ImageRecheck.use((recheck) => recheck.recheckLink(row, { apply })),
     )
-
-    const changes = LINK_IMAGE_FIELDS.filter((field) => before[field] !== after[field])
     if (changes.length === 0) continue
 
     changedLinks += 1
@@ -141,21 +120,6 @@ const main = async () => {
         console.log(`    ${field}: ${before[field]}\n      -> ${after[field]}`)
       }
     }
-
-    if (!apply) continue
-
-    // Only the changed columns, and only while they still hold the address
-    // that was checked: an Enrichment Job that wrote a new one meanwhile wins.
-    const set = Object.fromEntries(changes.map((field) => [field, after[field] ?? null]))
-    await db
-      .update(linkMetadataTable)
-      .set({ ...set, updatedAt: new Date() })
-      .where(
-        and(
-          eq(linkMetadataTable.linkId, row.linkId as LinkId),
-          ...changes.map((field) => eq(linkMetadataTable[field], before[field] as string)),
-        ),
-      )
   }
 
   console.log()

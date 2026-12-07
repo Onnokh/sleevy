@@ -12,6 +12,7 @@ import { EnrichmentWorkflow } from "../modules/enrichment/EnrichmentWorkflow.js"
 import { FolderRepository } from "../modules/folders/FolderRepository.js";
 import { IdempotencyStore } from "../modules/idempotency/IdempotencyStore.js";
 import { LocalLibraryImport } from "../modules/local-library/LocalLibraryImport.js";
+import { ImageRecheck } from "../modules/metadata/ImageRecheck.js";
 import { McpTools } from "../modules/mcp/McpTools.js";
 import { OnboardingRepository } from "../modules/onboarding/OnboardingRepository.js";
 import { ProfileRepository } from "../modules/profiles/ProfileRepository.js";
@@ -59,6 +60,7 @@ export const appLayer = Layer.mergeAll(
   FolderRepository.defaultLayer,
   IdempotencyStore.defaultLayer,
   LocalLibraryImport.defaultLayer,
+  ImageRecheck.defaultLayer,
   McpTools.defaultLayer,
   OnboardingRepository.defaultLayer,
   ProfileRepository.defaultLayer,
