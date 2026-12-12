@@ -14,6 +14,7 @@ Base URL: `https://api.sleevy.app`. Authenticate with `Authorization: Bearer <cr
 ## Connect an agent
 
 - [MCP](https://sleevy.app/docs/mcp.md): Connect over Streamable HTTP at `https://api.sleevy.app/mcp` with OAuth and scoped consent.
+- [Sleevy MCP workflows](https://sleevy.app/docs/mcp-workflows.md): Three prompts for source checks, saving references and weekend reading.
 - [Agent authentication](https://sleevy.app/auth.md): Discover, register, claim, use, and revoke a credential.
 - [Agent instructions](https://sleevy.app/agent-instructions.md): When to use Sleevy, when not to, and the safety rules.
 
