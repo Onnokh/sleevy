@@ -30,6 +30,7 @@ Do not use Sleevy as a web crawler, page-content archive, general notes database
 - [Versioning and deprecation](https://sleevy.app/docs/versioning): Read the API-Version, Deprecation, and Sunset headers and the six-month retirement promise.
 - [OpenAPI reference](https://sleevy.app/docs/api-reference): Browse generated endpoint documentation from the OpenAPI schema.
 - [MCP documentation](https://sleevy.app/docs/mcp): Connect an AI agent with OAuth to save, find, and organize links.
+- [Sleevy MCP workflows](https://sleevy.app/docs/mcp-workflows): Three prompts for source checks, saving references and weekend reading.
 - [Agent instructions](https://sleevy.app/agent-instructions.md): Best-fit use cases, connection choices, and safety guidance for agents.
 - [Integration declaration](https://sleevy.app/.well-known/integrations.json): Machine-readable surface and credential declaration.
 - [AI Catalog](https://sleevy.app/.well-known/ai-catalog.json): Standard discovery entry for the Sleevy MCP Server Card.
