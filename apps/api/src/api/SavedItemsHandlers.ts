@@ -195,7 +195,7 @@ export const savedItemsGroupLive = HttpApiBuilder.group(sleevyApi, "saved-items"
           extractedAt: found.value.content.extractedAt,
         })
       })))
-    .handle("markOpened", gated("saved-items:write", ({ params }) =>
+    .handle("markOpened", gated("saved-items:write", ({ params, query }) =>
       Effect.gen(function* () {
         const repo = yield* SavedItemRepository
         const analytics = yield* Analytics
@@ -215,7 +215,7 @@ export const savedItemsGroupLive = HttpApiBuilder.group(sleevyApi, "saved-items"
           })
         }
         yield* analytics
-          .track({ name: "item_opened", userId })
+          .track({ name: "item_opened", userId, ...(query.source && { properties: { source: query.source } }) })
           .pipe(Effect.forkDetach)
         return savedItemToDto(updated.value)
       }),

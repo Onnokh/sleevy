@@ -1,0 +1,10 @@
+.directions {
+  margin: 0 0 2rem;
+  color: #eee;
+  div, ol, li { display: flex; align-items: center; gap: .75rem; }
+  div { flex-wrap: wrap; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #ffffff24; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  span { display: grid; justify-items: center; gap: .4rem; font-size: .8125rem; }
+  svg { color: #88c4ff; }
+  @media (max-width: 420px) { ol, li { gap: .3rem; } }
+}

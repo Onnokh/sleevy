@@ -146,12 +146,12 @@ export const capturePublicProfileLink = (url: string) =>
     body: JSON.stringify({ url, captureChannel: "public-profile" as const }),
   })
 
-export function useMarkAsRead() {
+export function useMarkAsRead(source?: "weekly-recap") {
   const queryClient = useQueryClient()
 
   return useMutation({
     mutationFn: (id: string) =>
-      apiFetch<void>(`/v1/saved-items/${id}/open`, { method: "POST" }),
+      apiFetch<void>(`/v1/saved-items/${id}/open${source ? "?source=weekly-recap" : ""}`, { method: "POST" }),
     onMutate: async (id) => {
       await queryClient.cancelQueries({ queryKey: savedItemsQueryKey })
       const previous = queryClient.getQueriesData<SavedItemsResponseJson>({ queryKey: savedItemsQueryKey })

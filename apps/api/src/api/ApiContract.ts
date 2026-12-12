@@ -359,6 +359,7 @@ const savedItemsGroup = HttpApiGroup.make("saved-items")
   .add(
     HttpApiEndpoint.post("markOpened", "/v1/saved-items/:id/open", {
       params: Schema.Struct({ id: SavedItemId }),
+      query: Schema.Struct({ source: Schema.optional(Schema.Literal("weekly-recap")) }),
       success: SavedItemDto,
       error: [SavedItemNotFoundError, RateLimitExceeded],
     })

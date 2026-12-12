@@ -3,111 +3,89 @@ import { createFileRoute } from "@tanstack/react-router"
 import { appStoreUrl } from "../../components/marketing/store-links"
 import { ArticlePage } from "../../pages/article-page"
 
+const title = "5 Best Read-It-Later Apps in 2026"
+const description = "Compare Sleevy, Instapaper, Readwise Reader, Safari Reading List and wallabag by price, reading habits and where you save links."
+const url = "https://sleevy.app/articles/best-read-it-later-apps"
+const updated = "2026-12-12"
+
 export const Route = createFileRoute("/_marketing/articles_/best-read-it-later-apps")({
   head: () => ({
     meta: [
-      { title: "The best read-it-later apps in 2026 | Sleevy" },
-      { name: "description", content: "Compare the best read-it-later apps for saving articles and videos you want to return to, and see which one fits how you actually capture links." },
-      { property: "og:title", content: "The best read-it-later apps in 2026" },
-      { property: "og:description", content: "What to look for in a read-it-later app, and how the current options differ." },
+      { title: title + " | Sleevy" },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "https://sleevy.app/articles/best-read-it-later-apps" },
-      { property: "article:modified_time", content: "2026-09-09" },
-      { name: "twitter:title", content: "The best read-it-later apps in 2026" },
-      { name: "twitter:description", content: "What to look for in a read-it-later app, and how the current options differ." },
+      { property: "og:url", content: url },
+      { property: "article:modified_time", content: updated },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
-    links: [{ rel: "canonical", href: "https://sleevy.app/articles/best-read-it-later-apps" }],
+    links: [{ rel: "canonical", href: url }],
   }),
   component: () => (
     <ArticlePage
-      schema={{ url: "https://sleevy.app/articles/best-read-it-later-apps", datePublished: "2026-09-09" }}
-      eyebrow="Read-it-later apps"
-      title="The best read-it-later apps."
-      description="A read-it-later app has one job: hold the article, video, or page you found at a bad moment until you have time for it. Here is what separates the options, and where Sleevy fits."
-      updatedAt={{ dateTime: "2026-09-09", label: "Published September 2026" }}
+      schema={{ url, datePublished: "2026-09-09" }}
+      eyebrow="Read later"
+      title={title}
+      description={description}
+      updatedAt={{ dateTime: updated, label: "Updated December 12, 2026" }}
       primaryAction={{ href: appStoreUrl, label: "Get Sleevy for iPhone" }}
-      secondaryAction={{ href: "/pocket-alternative", label: "Moving from Pocket?", openInNewTab: false }}
+      secondaryAction={{ href: "/ios-app", label: "How to save from iPhone", openInNewTab: false }}
       callout={{
-        title: "Judge the save, not the reader",
-        body: "Every app in this category can show you an article. The one you keep using is the one that makes saving so quick that you do it instead of leaving the tab open.",
+        title: "What do you want to do on your next train ride?",
+        body: "For a few pages saved in Safari, use Reading List. For a newsletter and a PDF with notes to review, try Reader. For an article you left open in Chrome at work, try Sleevy.",
       }}
       comparison={{
-        title: "What to compare",
-        note: "The five questions that decide whether a read-it-later app survives its first month on your devices.",
-        columns: ["What to check", "Sleevy", "What to watch for elsewhere"],
+        title: "Five ways to get back to a saved article",
+        note: "We build Sleevy. This comparison draws on the product guides linked below. Prices are in US dollars.",
+        columns: ["App", "Choose it for", "Cost and trade-off"],
         rows: [
-          { label: "Where you can save from", values: ["iPhone share sheet, Chrome, Raycast, the web, and the API", "Many apps cover one browser or one platform well and the rest badly"] },
-          { label: "Cost of one save", values: ["One share or one click, with no folder prompt", "Apps that ask you to file a link on the way in slow down every save"] },
-          { label: "Sync across devices", values: ["One queue on every connected client", "Some tools keep separate lists per browser profile or per device"] },
-          { label: "Automation", values: ["A documented REST API and an MCP server for AI agents", "Closed apps leave you copying URLs by hand"] },
-          { label: "Getting your links out", values: ["Your saved links stay exportable through the API", "An app without an export makes your queue hostage to its future"] },
+          { label: "Safari Reading List", values: ["Reading saved pages offline on Apple devices", "Included with Safari. Set up offline saving before you leave Wi-Fi."] },
+          { label: "Sleevy", values: ["One Inbox for links from Chrome, iPhone, Raycast and scripts", "Free to start. Cross-device access needs an account. Some pages open on the original site."] },
+          { label: "Instapaper", values: ["A quiet article reader with an optional permanent archive", "Free tier. Full-text search and permanent copies require Premium at $5.99 a month."] },
+          { label: "Readwise Reader", values: ["Highlighting PDFs, articles and newsletters together", "Reader alone costs $7.99 a month billed annually. Check the bundle if you also want highlight review."] },
+          { label: "wallabag", values: ["Keeping a reading archive on your own server", "Free to self-host. You maintain the server and backups, or pay for hosting."] },
         ],
       }}
       sections={[
         {
-          title: "Why this category keeps changing",
+          title: "For the commute",
           paragraphs: [
-            "Read-it-later apps have a history of arriving, gathering a devoted audience, and then closing. Pocket, which defined the category and even gave it the name Read It Later, shut down in 2025 and sent a large group of people looking for somewhere else to put their links.",
-            "That history is worth remembering while you choose. The feature list matters less than whether you can get your saved links back out again, because at some point you may need to.",
+            "If you already browse in Safari on both devices, add a page to Reading List and save it offline. Open it in airplane mode before your trip. That quick check matters more than the length of a feature list.",
+            "If you read long articles and often remember just one phrase months later, compare Instapaper’s Premium search with the cost of keeping a permanent article archive yourself in wallabag.",
           ],
         },
         {
-          title: "The classic reader: Instapaper",
+          title: "For a pile of research",
           paragraphs: [
-            "Instapaper is the long-running option and still the most focused on the reading experience itself: clean text, typography controls, and highlights. If your main complaint is that articles are hard to read on the open web, a dedicated reader answers that directly.",
-            "The trade-off is scope. A reader is built around text, so videos, product pages, documentation, and the miscellaneous links that fill a real queue are less at home there.",
+            "Choose Reader if the work continues after you finish reading. A highlight in a PDF and a paragraph from a newsletter can live in the same research workflow. If you already pay for Readwise, check whether your plan includes Reader.",
+            "Choose wallabag if deciding where the extracted articles live matters most. Before importing a large collection, make a backup and practice restoring it.",
           ],
         },
         {
-          title: "The organizer: Raindrop and other bookmark managers",
+          title: "For a desktop full of open tabs",
           paragraphs: [
-            "Bookmark managers such as Raindrop treat a link as something to file. You get collections, nested structure, tags, and a visual grid, which suits reference material you expect to keep for years.",
-            "If what you actually have is a backlog to work through, filing can become the work. A queue answers the question what should I read next; a library answers the question where did I put that. Be honest about which one you need.",
-          ],
-        },
-        {
-          title: "The power reader: Readwise Reader",
-          paragraphs: [
-            "Readwise Reader aims at heavy readers who want highlights, notes, and newsletters flowing into a review habit. It is the deepest option in the category and priced accordingly.",
-            "It rewards people who genuinely process what they save. If you mostly want to stop losing links, most of that depth goes unused.",
-          ],
-        },
-        {
-          title: "The self-hosted route: Wallabag and friends",
-          paragraphs: [
-            "Open-source, self-hosted tools remove the shutdown risk entirely, because the server is yours. That is a real answer to the history above.",
-            "It also means you now run a server, apply updates, and keep backups. That is a fair trade for some people and a poor one for most.",
-          ],
-        },
-        {
-          title: "Where Sleevy fits",
-          paragraphs: [
-            "Sleevy is built around the moment of capture rather than the reading view. You save from the iPhone share sheet, a Chrome click, a Raycast command, the web, your own scripts, or an AI agent through the MCP server, and all of it lands in the same queue.",
-            "Once a link is saved, Sleevy adds the title, image, and site itself, sorts the link by type, and can summarize it, so the queue is readable without you tagging anything on the way in. Folders and tags are there when you want them, not required before a link is accepted.",
-            "It suits people whose links arrive from everywhere: a phone in the morning, a laptop during work, a launcher while writing code. If you only ever save from one browser on one machine, a simpler tool will serve you just as well.",
-          ],
-        },
-        {
-          title: "How to choose in five minutes",
-          paragraphs: [
-            "Pick the two places you most often find something worth saving. Check that your shortlist can save from both in one action, without opening the app itself. Then check that you can export.",
-            "Anything after that is preference. A read-it-later app you have to remember to use is a read-it-later app you will stop using.",
+            "Sleevy lets you save a page from Chrome and open it on iPhone. The preview helps you decide which link deserves the next ten minutes. Open an article to read it in Reader View when available. It stays in Inbox and Library after you open it.",
+            "For a fair trial, save the same three links in two apps. Include a long article, a page from a site you sign in to and a video. Tomorrow, find each one on the device where you actually read. Check whether the sign-in still works and whether you can find the article again after opening it.",
           ],
         },
       ]}
       questions={[
-        { question: "What is a read-it-later app?", answer: "An app that stores a link you found at an inconvenient moment so you can return to it deliberately, instead of leaving a browser tab open or losing the page in your bookmarks." },
-        { question: "What happened to Pocket?", answer: "Pocket shut down in 2025. Its users needed a new home for their saved links, which is why replacement intent in this category is still strong." },
-        { question: "Is a read-it-later app the same as a bookmark manager?", answer: "They overlap but they answer different questions. A read-it-later queue is a backlog you intend to work through. A bookmark manager is a library of places you expect to revisit for months or years." },
-        { question: "Do I need to organize links as I save them?", answer: "With Sleevy, no. A link is accepted with one action and enriched automatically, and you can add folders or tags later if you want them." },
-        { question: "Can a read-it-later app save videos as well as articles?", answer: "Sleevy accepts any URL and records what kind of content it points at, so videos and product pages sit in the same queue as articles. Text-first readers handle this less well." },
+        { question: "Which read-it-later app should I try first for free?", answer: "If you use Safari throughout the day, start with Reading List. For a dedicated article reader, try Instapaper. For Chrome and iPhone together, try Sleevy." },
+        { question: "Which app can I use without a hosted account?", answer: "You can keep a local Reading List in Safari. To manage your own server and login, consider wallabag." },
+        { question: "Will a saved link survive if the page disappears?", answer: "A link alone cannot guarantee that. Instapaper Premium offers permanent copies. If you need a specific page, check the saved text and images before relying on the copy." },
       ]}
       relatedLinks={[
-        { href: "/pocket-alternative", label: "Compare Sleevy with Pocket", openInNewTab: false },
-        { href: "/articles/read-later-app-chrome-iphone", label: "One reading queue across Chrome and iPhone", openInNewTab: false },
-        { href: "/articles/best-bookmark-manager-chrome", label: "Choosing a bookmark manager for Chrome", openInNewTab: false },
+        { href: "/articles/best-bookmark-manager-chrome", label: "Compare Chrome bookmark managers", openInNewTab: false },
+        { href: "/articles/safari-reading-list", label: "Set up Safari Reading List", openInNewTab: false },
+        { href: "/pocket-alternative", label: "Moving from Pocket", openInNewTab: false },
+        { href: "https://www.instapaper.com/premium", label: "Instapaper plans" },
+        { href: "https://readwise.io/pricing", label: "Readwise plans" },
+        { href: "https://wallabag.org/self-hosting/", label: "Hosting wallabag" },
+        { href: "https://support.apple.com/guide/iphone/iph1a4721132/ios", label: "Apple’s Reading List guide" },
       ]}
-      closing={{ title: "Save it in one action. Read it when you choose.", body: "Sleevy keeps one queue for every link you meant to come back to, whichever device you found it on." }}
+      closing={{ title: "Read your next save on iPhone", body: "Start with one article you have open right now." }}
     />
   ),
 })
