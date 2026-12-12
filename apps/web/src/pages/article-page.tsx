@@ -21,6 +21,7 @@ type ArticlePageProps = {
   readonly description: string
   readonly updatedAt: { readonly dateTime: string; readonly label: string }
   readonly callout: { readonly title: string; readonly body: string }
+  readonly illustration?: React.ReactNode
   readonly proof?: {
     readonly title: string
     readonly body: string
@@ -63,7 +64,7 @@ function ArticleActions({ primaryAction, secondaryAction }: { readonly primaryAc
 }
 
 /** A reusable long-form marketing page for comparisons and workflow guides. */
-export function ArticlePage({ schema, eyebrow, title, description, updatedAt, callout, proof, comparison, sections, questions, relatedLinks, primaryAction, secondaryAction, closing }: ArticlePageProps) {
+export function ArticlePage({ schema, eyebrow, title, description, updatedAt, callout, illustration, proof, comparison, sections, questions, relatedLinks, primaryAction, secondaryAction, closing }: ArticlePageProps) {
   const article = {
     "@type": "BlogPosting",
     "@id": `${schema.url}#article`,
@@ -115,6 +116,7 @@ export function ArticlePage({ schema, eyebrow, title, description, updatedAt, ca
       </header>
 
       <div className={styles.content}>
+        {illustration}
         <aside className={styles.callout} aria-label={callout.title}>
           <h2>{callout.title}</h2>
           <p>{callout.body}</p>

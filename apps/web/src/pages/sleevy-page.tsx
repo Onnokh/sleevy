@@ -8,6 +8,7 @@ import { previewSavedItems, useFirstRunPreview } from "../sleevy/first-run-previ
 import { FirstRunPreviewBar } from "../components/onboarding/first-run-preview-bar"
 import { EnrichmentReveal } from "../components/onboarding/enrichment-reveal"
 import { FirstRunInbox } from "../components/onboarding/first-run-inbox"
+import { WeeklyRecap } from "../components/onboarding/weekly-recap"
 import { GettingStartedCard } from "../components/onboarding/getting-started-card"
 import { PageActions } from "../components/ui/page-actions/page-actions"
 import { PageTitleBar } from "../components/ui/page-title-bar/page-title-bar"
@@ -117,6 +118,10 @@ export function SleevyPage() {
             ) : null}
           </MotionConfig>
         </LazyMotion>
+
+        {isLoaded && !preview && !revealItem && !showsGettingStarted && items.length > 0 && (
+          <WeeklyRecap items={items} />
+        )}
 
         {isLoaded && !isFirstRun && !revealItem ? (
           items.length === 0 ? (

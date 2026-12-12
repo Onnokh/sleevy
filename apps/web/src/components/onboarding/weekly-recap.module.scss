@@ -1,0 +1,21 @@
+.recap {
+  margin-bottom: 1.25rem;
+  color: var(--text);
+  font-size: .875rem;
+  label { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
+  ul { margin: .75rem 0 0; padding: 0; list-style: none; }
+  button {
+    display: block;
+    padding: .65rem 0;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    &:hover { text-decoration: underline; }
+  }
+}

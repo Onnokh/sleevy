@@ -387,6 +387,9 @@ _Avoid_: Folder contents, folder statistics, folder name without identity
 The surface for recently saved Saved Items, read or unread, ordered with the most recently saved item first. The Native iOS App shows it to readers as "Recents"; reading a Saved Item does not take it out.
 _Avoid_: Reading Queue, Library, feed
 
+**Weekly Recap**:
+An optional section of the Web Companion Inbox that resurfaces up to three unread Saved Items last saved during the previous local calendar week. The preference belongs to the Account in this browser.
+
 **Library**:
 A complete browsing surface for Saved Items, with an unfiled root, Folder Views, and filters such as Type or Tag.
 _Avoid_: Reading Queue, knowledge base
