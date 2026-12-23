@@ -576,8 +576,18 @@ export namespace OnboardingPayload {
 // puts a new Saved Item that arrives without a Folder into the one existing
 // Folder that clearly fits it, and leaves it unfiled when none does. It never
 // creates a Folder. On for new Accounts.
+//
+// The Weekly Recap resurfaces the oldest unread saves from the previous local
+// calendar week above the Inbox. It is on unless the person turns it off.
+// `weeklyRecapHiddenWeek` is the Monday (a local `YYYY-MM-DD` date) of the one
+// week it is hidden for; the client compares it with the Monday of its own
+// week, because only the client knows the person's time zone.
+export const WeekKey = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/))
+
 export class AccountSettingsDto extends Schema.Class<AccountSettingsDto>("AccountSettingsDto")({
   autoFiling: Schema.Boolean,
+  weeklyRecap: Schema.Boolean,
+  weeklyRecapHiddenWeek: Schema.NullOr(WeekKey),
 }) {}
 export namespace AccountSettingsDto {
   export type Encoded = Schema.Codec.Encoded<typeof AccountSettingsDto>
@@ -586,6 +596,8 @@ export namespace AccountSettingsDto {
 // A change to some of those settings. A setting that is left out keeps its value.
 export class AccountSettingsPayload extends Schema.Class<AccountSettingsPayload>("AccountSettingsPayload")({
   autoFiling: Schema.optional(Schema.Boolean),
+  weeklyRecap: Schema.optional(Schema.Boolean),
+  weeklyRecapHiddenWeek: Schema.optional(Schema.NullOr(WeekKey)),
 }) {}
 export namespace AccountSettingsPayload {
   export type Encoded = Schema.Codec.Encoded<typeof AccountSettingsPayload>

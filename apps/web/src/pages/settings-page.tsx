@@ -8,6 +8,7 @@ import { PublicProfilePanel } from "../components/public-profile/public-profile"
 import { ReaderViewPanel } from "../components/reader-view/reader-view-setting"
 import { SourceNamePanel } from "../components/source-name/source-name"
 import { PageTitleBar } from "../components/ui/page-title-bar/page-title-bar"
+import { WeeklyRecapPanel } from "../components/weekly-recap/weekly-recap-setting"
 
 /// Settings wears the Library's chrome rather than a hero of its own: the same
 /// flush page header, the same collapsing title, and a column of cards where
@@ -37,6 +38,7 @@ export function SettingsPage() {
           <AccountPanel />
         </section>
         <ReaderViewPanel />
+        <WeeklyRecapPanel />
         <AutoFilingPanel />
         <SourceNamePanel />
         <PublicProfilePanel />

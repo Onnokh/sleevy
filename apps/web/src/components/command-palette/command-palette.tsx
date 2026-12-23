@@ -5,6 +5,7 @@ import { useRouter } from "@tanstack/react-router"
 import { Description as DialogDescription, Title as DialogTitle } from "@radix-ui/react-dialog"
 import { Search } from "lucide-react"
 
+import { authClient } from "../../auth"
 import { CaptureCommandItem } from "../capture-command-item/capture-command-item"
 import { CommandPaletteResults } from "./command-palette-results"
 import { useKeyboardNav } from "../../contexts/keyboard-nav-context"
@@ -13,6 +14,7 @@ import { useTheme } from "../../contexts/theme-context"
 import { useCapture, useSavedItems } from "../../sleevy/saved-items"
 import { useFolders } from "../../sleevy/folders"
 import { useGettingStarted } from "../../sleevy/onboarding"
+import { useWeeklyRecapPreference } from "../../sleevy/weekly-recap"
 import { useSourceFilter } from "../source-filter/source-filter"
 import { getSourceGroup } from "../source-filter/source-filter-utils"
 import "./command-palette.scss"
@@ -110,6 +112,8 @@ export function CommandPalette() {
   const modifierKey = useHeldModifier(paletteOpen)
   const gettingStarted = useGettingStarted()
   const { markPaletteOpened } = gettingStarted
+  const accountId = authClient.useSession().data?.user.id
+  const weeklyRecap = useWeeklyRecapPreference(accountId)
 
   // Opening the palette is the Getting Started step, whether it was opened
   // with the keys or from the card.
@@ -293,6 +297,12 @@ export function CommandPalette() {
                 void router.navigate({ to: "/inbox" })
               })
             : undefined}
+          weeklyRecapEnabled={weeklyRecap.isLoaded ? weeklyRecap.enabled : undefined}
+          onToggleWeeklyRecap={() => runAndClose(() => {
+            const on = !weeklyRecap.enabled
+            weeklyRecap.setEnabled(on)
+            if (on && weeklyRecap.hiddenWeek) weeklyRecap.showAgain()
+          })}
           onApplyTag={applyTagFilter}
           onApplySource={applySourceFilter}
           onResetFilters={resetFilters}

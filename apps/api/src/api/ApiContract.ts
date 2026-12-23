@@ -546,7 +546,7 @@ const settingsGroup = HttpApiGroup.make("settings")
       error: [RateLimitExceeded],
     })
       .annotate(OpenApi.Summary, "Get the account settings")
-      .annotate(OpenApi.Description, "Read the authenticated account's settings. `autoFiling` says whether a new Saved Item that arrives without a Folder is put into the existing Folder that clearly fits it. Requires an App Session."),
+      .annotate(OpenApi.Description, "Read the authenticated account's settings. `autoFiling` says whether a new Saved Item that arrives without a Folder is put into the existing Folder that clearly fits it. `weeklyRecap` says whether the Weekly Recap shows, and `weeklyRecapHiddenWeek` is the Monday (`YYYY-MM-DD`, in the client's time zone) of the one week it is hidden for, or null. Requires an App Session."),
   )
   .add(
     HttpApiEndpoint.patch("update", "/v1/settings", {
@@ -555,7 +555,7 @@ const settingsGroup = HttpApiGroup.make("settings")
       error: [RateLimitExceeded],
     })
       .annotate(OpenApi.Summary, "Update the account settings")
-      .annotate(OpenApi.Description, "Change some of the account's settings. A setting that is left out keeps its value. Turning `autoFiling` off stops future filing and leaves Saved Items that were already filed where they are."),
+      .annotate(OpenApi.Description, "Change some of the account's settings. A setting that is left out keeps its value. Turning `autoFiling` off stops future filing and leaves Saved Items that were already filed where they are. Send `weeklyRecapHiddenWeek` as null to show a hidden Weekly Recap again."),
   )
   .add(
     HttpApiEndpoint.get("getOrganize", "/v1/settings/organize", {

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react"
 import { CommandGroup, CommandItem, useCommandState } from "cmdk"
-import { Clock, Folder as FolderIcon, Hash, Keyboard, Library, ListChecks, Monitor, Plus, RotateCcw, Rss, Settings } from "lucide-react"
+import { CalendarClock, Clock, Folder as FolderIcon, Hash, Keyboard, Library, ListChecks, Monitor, Plus, RotateCcw, Rss, Settings } from "lucide-react"
 
 import type { Folder } from "../../sleevy/folders"
 import type { SavedItem } from "../../sleevy/saved-items"
@@ -16,6 +16,7 @@ const COMMAND_VALUES = {
   captureUrl: "action:capture-url",
   keyboardShortcuts: "action:keyboard-shortcuts",
   gettingStarted: "action:getting-started",
+  weeklyRecap: "action:weekly-recap",
   themeToggle: "theme:toggle",
 } as const
 
@@ -85,6 +86,9 @@ type Props = {
   readonly onOpenKeyboardHelp: () => void
   /** Present while the Account is new enough for the Getting Started Card. */
   readonly onShowGettingStarted?: (() => void) | undefined
+  /** Whether the Weekly Recap is on, for the item that turns it off or on. Absent while signed out. */
+  readonly weeklyRecapEnabled?: boolean | undefined
+  readonly onToggleWeeklyRecap: () => void
   readonly onApplyTag: (tag: string) => void
   readonly onApplySource: (source: string) => void
   readonly onResetFilters: () => void
@@ -106,6 +110,8 @@ export function CommandPaletteResults({
   onOpenCapture,
   onOpenKeyboardHelp,
   onShowGettingStarted,
+  weeklyRecapEnabled,
+  onToggleWeeklyRecap,
   onApplyTag,
   onApplySource,
   onResetFilters,
@@ -179,6 +185,13 @@ export function CommandPaletteResults({
           <CommandItemMeta action="Action" modifierKey={modifierKey} shortcut={null} />
           </CommandItem>
         ) : null}
+        {weeklyRecapEnabled === undefined ? null : (
+          <CommandItem value={COMMAND_VALUES.weeklyRecap} keywords={["weekly recap", "last week", "recap", "unread"]} onSelect={onToggleWeeklyRecap}>
+          <CalendarClock size={ICON_SIZE} className="cmdk-icon" />
+          <div className="cmdk-item-text"><span className="cmdk-item-title">{weeklyRecapEnabled ? "Turn off Weekly Recap" : "Turn on Weekly Recap"}</span></div>
+          <CommandItemMeta action="Action" modifierKey={modifierKey} shortcut={null} />
+          </CommandItem>
+        )}
       </CommandGroup>
 
       <CommandGroup heading="Filters">
