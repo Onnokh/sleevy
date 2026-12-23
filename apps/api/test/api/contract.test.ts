@@ -2,6 +2,7 @@ import { describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
 
 import {
+  AccountSettingsPayload,
   CapturePayload,
   PublicSavedItemDto,
   publicSavedItemToDto,
@@ -139,6 +140,18 @@ describe("ApiContract", () => {
       }).pipe(Effect.exit)
 
       expect(exit._tag).toBe("Failure")
+    }),
+  )
+
+  it.effect("accepts a Weekly Recap week as a local date or null, and nothing else", () =>
+    Effect.gen(function* () {
+      const decode = (weeklyRecapHiddenWeek: unknown) =>
+        Schema.decodeUnknownEffect(AccountSettingsPayload)({ weeklyRecapHiddenWeek }).pipe(Effect.exit)
+
+      expect((yield* decode("2026-12-21"))._tag).toBe("Success")
+      expect((yield* decode(null))._tag).toBe("Success")
+      expect((yield* decode("2026-12-21T00:00:00Z"))._tag).toBe("Failure")
+      expect((yield* decode("next week"))._tag).toBe("Failure")
     }),
   )
 

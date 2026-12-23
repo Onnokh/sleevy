@@ -147,8 +147,8 @@ describe("auto-filing integration flow", () => {
       }),
     )
 
-    expect(before).toEqual({ autoFiling: true })
-    expect(after).toEqual({ autoFiling: false })
+    expect(before.autoFiling).toBe(true)
+    expect(after.autoFiling).toBe(false)
   })
 
   test("files an unfiled Saved Item into the Folder Jev chose, showing it what each Folder holds", async () => {

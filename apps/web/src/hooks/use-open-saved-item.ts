@@ -18,9 +18,9 @@ import { useOpensInReader } from "../sleevy/reader-destination"
  * travels in the URL rather than in memory, so the same link opens the same
  * three panes when it is shared or restored.
  */
-export function useOpenSavedItem(folder?: FolderSelector, source?: "weekly-recap") {
+export function useOpenSavedItem(folder?: FolderSelector) {
   const navigate = useNavigate()
-  const markAsReadMutation = useMarkAsRead(source)
+  const markAsReadMutation = useMarkAsRead()
   const opensInReader = useOpensInReader()
 
   return useCallback(

@@ -5,7 +5,7 @@ import { apiFetch } from "./api"
 
 /**
  * The Account settings that follow the person to every device, such as
- * Auto-Filing. Kept on the Account, unlike the Reader View choice, which
+ * Auto-Filing and the Weekly Recap. Kept on the Account, unlike the Reader View choice, which
  * belongs to one browser.
  */
 type AccountSettings = AccountSettingsDto.Encoded
@@ -35,7 +35,7 @@ export function useUpdateAccountSettings() {
       if (previous) {
         queryClient.setQueryData<AccountSettings>(accountSettingsQueryKey, {
           ...previous,
-          ...(change.autoFiling !== undefined ? { autoFiling: change.autoFiling } : {}),
+          ...Object.fromEntries(Object.entries(change).filter(([, value]) => value !== undefined)),
         })
       }
       return { previous }

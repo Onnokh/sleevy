@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto"
 import {
   boolean,
   customType,
+  date,
   index,
   integer,
   jsonb,
@@ -327,6 +328,11 @@ export const accountSettingsTable = pgTable("account_settings", {
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
   autoFiling: boolean("auto_filing").notNull().default(true),
+  // On for every Account, new and existing: it only shows saves the person
+  // made, and it is one click to hide or turn off.
+  weeklyRecap: boolean("weekly_recap").notNull().default(true),
+  // The Monday of the one local week the Weekly Recap is hidden for.
+  weeklyRecapHiddenWeek: date("weekly_recap_hidden_week", { mode: "string" }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 })
 

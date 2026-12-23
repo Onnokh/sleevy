@@ -388,7 +388,7 @@ The surface for recently saved Saved Items, read or unread, ordered with the mos
 _Avoid_: Reading Queue, Library, feed
 
 **Weekly Recap**:
-An optional section of the Web Companion Inbox that resurfaces up to three unread Saved Items last saved during the previous local calendar week. The preference belongs to the Account in this browser.
+A card above the Web Companion Inbox that resurfaces the three oldest unread Saved Items last saved during the previous local calendar week. It is on by default. Its close button hides it until next Monday, and the line left in its place offers Undo and Turn off. A switch in Settings and a Command Palette action also turn it off or on. Both the setting and the hidden week are Account settings, so they follow the person to every computer.
 
 **Library**:
 A complete browsing surface for Saved Items, with an unfiled root, Folder Views, and filters such as Type or Tag.

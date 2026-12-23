@@ -1,21 +1,92 @@
-.recap {
-  margin-bottom: 1.25rem;
+/* The Getting Started Card's panel, header and close button, so the two
+   cards that can sit above Recents read as one family. The rows inside are
+   the Recents rows; their padding bleeds into the card's, as it bleeds into
+   the column's margin on the page. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  padding: 1.25rem 1.375rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.title {
+  margin: 0;
   color: var(--text);
-  font-size: .875rem;
-  label { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
-  ul { margin: .75rem 0 0; padding: 0; list-style: none; }
-  button {
-    display: block;
-    padding: .65rem 0;
-    width: 100%;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    overflow-wrap: anywhere;
-    cursor: pointer;
-    &:hover { text-decoration: underline; }
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.count {
+  flex: 1;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+
+.dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+}
+
+/* The line that takes the card's place after it is hidden or turned off: one
+   row of text in the card's own outline, at the height of one Recents row. */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 3rem;
+  margin: 0 0 1.75rem;
+  padding: 0.5rem 1.375rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.noticeText {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.noticeLink {
+  color: var(--text);
+}
+
+.noticeAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
   }
 }
